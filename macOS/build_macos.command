@@ -135,10 +135,11 @@ source "$BUILD_VENV/bin/activate"
 
 python --version
 
-# IMPORTANT:
-# Keep pip pinned to avoid downloading newer pip versions
-# and the SHA256 mismatch encountered in GitHub Actions.
+# ------------------------------------------------------------
+# INSTALL PINNED PIP
+# ------------------------------------------------------------
 
+echo ""
 echo "=== Installing pinned pip 25.0.1 ==="
 
 python -m pip install \
@@ -154,9 +155,20 @@ python -m pip --version
 echo ""
 echo "=== Installing PackPilot build requirements ==="
 
-python -m pip install \
+# Use official PyPI and ignore external pip configuration.
+# TLS and SHA256 verification remain enabled.
+
+env \
+    -u PIP_REQUIRE_HASHES \
+    -u PIP_INDEX_URL \
+    -u PIP_EXTRA_INDEX_URL \
+    PIP_CONFIG_FILE=/dev/null \
+    python -m pip install \
     --no-cache-dir \
+    --index-url https://pypi.org/simple \
     -r packaging/build-requirements.txt
+
+echo "Build requirements installed successfully."
 
 # ------------------------------------------------------------
 # BUILD PACKPILOT APPLICATION
