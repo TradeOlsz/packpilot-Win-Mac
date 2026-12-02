@@ -14,7 +14,7 @@ jobs:
       max-parallel: 2
       matrix:
         include:
-          - runner: macos-15
+          - runner: getmac
             arch: arm64
             artifact: Apple-Silicon
 
