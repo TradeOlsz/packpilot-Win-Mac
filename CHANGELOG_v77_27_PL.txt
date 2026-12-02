@@ -1,0 +1,6 @@
+PackPilot v77.27 – rozpoznawanie „ZESTAW xN”
+
+- Dodano rozpoznawanie zapisu „ZESTAW x2”, „ZESTAW x3” itd.
+- Mnożnik zestawu jest stosowany do pojemności produktu, np. 2 x 500 ml = 1 kg.
+- „DUO” nie jest traktowane jako mnożnik liczby produktów; to cecha produktu.
+- Ręcznie zatwierdzona waga nadal ma pierwszeństwo przed automatycznym odczytem.

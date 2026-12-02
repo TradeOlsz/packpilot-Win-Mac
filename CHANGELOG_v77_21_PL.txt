@@ -1,0 +1,9 @@
+PackPilot v77.21 — korekta mechanizmu uczenia i limitów
+
+- Automatyczny dobór gabarytu pozostaje aktywny.
+- Reguła gabarytu jest zapisywana jako ręczna dopiero wtedy, gdy operator faktycznie zmieni gabaryt w edytorze.
+- Reguła wagi jest zapisywana jako ręczna dopiero wtedy, gdy operator faktycznie zmieni wagę.
+- Zmiana samej wagi nie zapisuje automatycznie gabarytu; zmiana samego gabarytu nie zapisuje automatycznie wagi.
+- Ręczne korekty pojedynczego produktu są zapisywane w profilu produktu; korekty innych ilości/składów są zapisywane dla dokładnej kompozycji zamówienia.
+- Waga nie jest obcinana do limitu przewoźnika. Przekroczenie jest oznaczane do sprawdzenia.
+- Limity walidacji: Mini Przesyłka Pocztex 0,5 kg; Kurier Pocztex 20 kg; pozostali przewoźnicy 10 kg.

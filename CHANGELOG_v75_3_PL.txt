@@ -1,0 +1,8 @@
+PackPilot v75.3 – odświeżenie motywu graficznego
+
+- Ujednolicono paletę aplikacji: grafitowo-granatowe tła, fioletowe akcenty i zielone statusy.
+- Zmieniono kolory głównego okna, tabel, przycisków i okien pomocniczych.
+- Dodano kolorowe oznaczenia przewoźników w filtrach głównego okna (InPost, ORLEN, DPD, DHL, One Allegro, Pocztex).
+- Zachowano dotychczasową logikę programu i istniejące konfiguracje budowania Windows/macOS.
+
+Uwaga: jest to etap ujednolicenia motywu; przed wydaniem należy wykonać testy GUI na Windows i macOS.

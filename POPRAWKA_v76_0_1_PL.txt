@@ -1,0 +1,11 @@
+PackPilot v76.0 – poprawka zatwierdzania produktów
+
+Naprawiono błąd, przez który zbiorcze zatwierdzanie zgłaszało brak zapisanej wagi lub gabarytu,
+chociaż wartości były już wpisane w panelu edycji.
+
+Przed walidacją i zatwierdzeniem program zapisuje teraz dane aktualnie edytowanego produktu,
+jeśli ten produkt jest zaznaczony do zatwierdzenia. Pozostałe zaznaczone produkty nadal muszą
+mieć wcześniej zapisane własne dane.
+
+Kontrola techniczna: plik źródłowy przechodzi python -m py_compile; archiwum ZIP sprawdzone.
+Test graficzny na Windows nie został wykonany.

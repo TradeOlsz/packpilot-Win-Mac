@@ -1,0 +1,23 @@
+PackPilot v75.1 – raport kontroli przed testami użytkownika
+
+Wykonano:
+- kompilacja składniowa apilo_automat.py przez py_compile – OK;
+- migracja nowej bazy SQLite i tworzenie tabel profili pakowania – OK;
+- zapamiętanie pojedynczego produktu po ręcznej decyzji i zastosowanie profilu w innym przewoźniku – OK;
+- brak uogólniania decyzji z zamówienia mieszanego na pojedyncze produkty – OK;
+- rozpoznanie olejów 4L+1L i 5L+1L jako InPost B – OK;
+- rozpoznanie oleju 5L jako 5 kg i dobór InPost B / pozostały przewoźnik 30x20x15 – OK;
+- Allegro MiniPrzesyłka Pocztex: 30x20x2 / 0,1 kg oraz blokada przekroczenia limitu – OK;
+- zamówienie 40 x 600 ml przy 0,6 kg/szt.: 24 kg, 2 paczki po 12 kg – OK;
+- nowa szczotka bez rozpoznanego gabarytu oznaczana jako DO USTALENIA – OK;
+- CX/Boll 500 ml, pojedyncza sztuka – InPost A – OK;
+- zachowanie nowego produktu w kolejce, gdy ma wagę, ale brak profilu gabarytowego – OK.
+
+Nie wykonano / wymaga testu:
+- GUI Tkinter na rzeczywistym Windows i macOS (w tym skalowanie DPI i przewijanie okien);
+- pełny test komunikacji rozszerzenia Chrome z rzeczywistym kontem Apilo;
+- budowanie natywnego EXE i DMG – środowisko tej sesji nie jest Windows/macOS;
+- synchronizacja chmurowa Windows/Mac – nie jest skonfigurowana, wymaga wybranego backendu, konta i danych dostępowych;
+- masowe zatwierdzanie produktów sprawdzono statycznie, nie w interaktywnym GUI.
+
+Ważne: PackPilot nie tworzy ani nie nadaje dodatkowych etykiet. Przy podziale na kilka paczek uzupełnia wagę pierwszej rekomendowanej paczki, a pozostałe przesyłki operator tworzy ręcznie w Apilo.

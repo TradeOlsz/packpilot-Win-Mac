@@ -1,0 +1,6 @@
+PackPilot v77.23 – poprawka limitu wagi przy wpisywaniu do Apilo
+
+- One Allegro Kurier i pozostali kurierzy: maksymalnie 10 kg wpisywane do Apilo.
+- Wyjątki zachowane: Mini Przesyłka Pocztex 0,5 kg oraz Kurier Pocztex 20 kg.
+- Poprawiono końcowy etap fill_apilo, który wcześniej obcinał wagę dopiero do 20 kg dla wszystkich kurierów.
+- Reguła gabarytu C od 8 kg z v77.22 pozostaje bez zmian.

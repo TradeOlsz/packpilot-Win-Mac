@@ -1,0 +1,6 @@
+PackPilot v75.8 – logotypy przewoźników
+
+- Dodano graficzne znaki przewoźników do głównego paska filtrów: InPost, ORLEN, DPD, DHL, One Allegro i Pocztex.
+- Dodano te same grafiki do podglądu przewoźników w bazie wiedzy produktów i w sekcji wyjątków.
+- Grafiki są dołączone lokalnie do projektu i instalatorów; aplikacja nie pobiera ich z internetu podczas uruchamiania.
+- Dodano obsługę ścieżek zasobów dla uruchomienia źródłowego, PyInstaller i macOS .app.

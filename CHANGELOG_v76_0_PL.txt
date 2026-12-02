@@ -1,0 +1,7 @@
+PackPilot v76.0 – poprawa okna ręcznej edycji zamówienia
+
+- Przebudowano okno „Ręczna edycja zamówienia” z użyciem CustomTkinter.
+- Zastosowano tę samą paletę ciemnego tła, paneli, obramowań i fioletowych akcentów co w oknie „Baza wiedzy produktów”.
+- Numer zamówienia, wagę, gabaryt, informacje o wymiarach i podpowiedzi pokazano w osobnych kartach.
+- Dla InPost dodano duże, czytelne przyciski A/B/C (oraz 30x10x5 dla MiniKurier, jeśli dotyczy).
+- Zachowano dotychczasową walidację, zapisywanie profilu pakowania i logikę zamówienia.

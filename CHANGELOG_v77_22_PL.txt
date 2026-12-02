@@ -1,0 +1,8 @@
+PackPilot v77.22 — priorytet gabarytu od 8 kg
+
+- Łączna waga zamówienia >= 8 kg automatycznie wymusza gabaryt C.
+- Reguła ma pierwszeństwo przed automatycznymi regułami produktów sugerującymi A/B.
+- Dla usług z wyborem A/B/C ustawiane jest C; dla pozostałych przewoźników 30x30x30 cm.
+- Waga zamówienia i limity przewoźników pozostają bez zmian.
+- MiniPrzesyłka Pocztex zachowuje stałe wymiary usługi.
+- Ręcznie zapamiętana reguła dla konkretnego zamówienia nadal jest stosowana po przeliczeniu.

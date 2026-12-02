@@ -1,0 +1,4 @@
+PackPilot v77.9.2
+- Przywrócono oryginalny rozmiar okna głównego v77.9 (1500x900, min. 1180x700).
+- Zmniejszono wyłącznie okno Bazy produktów; dopasowuje się do ekranu.
+- Pozostała mechanika i kod bazowy bez zmian.

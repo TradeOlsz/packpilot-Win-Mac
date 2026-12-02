@@ -1,0 +1,8 @@
+PackPilot v77.29 – poprawka mnożników i wagi Diesel Skydd
+
+- Rozpoznawanie mnożników w nazwach ofert: 6x produkt, produkt x6, 6 szt., 6 sztuk, sztuk 6 oraz zestaw xN.
+- Ilość fizycznych sztuk z nazwy oferty jest mnożona przez ilość zamówioną w Apilo.
+- Black Arrow Diesel Skydd 1L: karton/oferta x12 liczy 12 kg; ilość 2 przy x12 daje 24 kg rzeczywistej masy.
+- Usunięto błędne stałe 10 kg dla kartonu Skydd. Limit przewoźnika jest osobną kontrolą i nie zmienia wagi rzeczywistej.
+- Zachowano regułę gabarytu C od 8 kg oraz limity: zwykli przewoźnicy 10 kg, Kurier Pocztex 20 kg, Mini Przesyłka Pocztex 0,5 kg.
+- Zachowano istniejący mechanizm ręcznego zatwierdzania wag; nie czyszczono bazy użytkownika.

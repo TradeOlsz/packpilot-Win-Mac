@@ -1,0 +1,12 @@
+PackPilot v77.9 – limit masy Allegro MiniPrzesyłka
+
+- Zmieniono maksymalną masę MiniPrzesyłki z 0,1 kg na 0,5 kg (500 g),
+  zgodnie z informacją przekazaną przez użytkownika.
+- Wymiary pozostają 30x20x2 cm.
+- Zamówienia o masie do 0,5 kg włącznie nie są oznaczane jako przekraczające
+  limit masy. Nadal kontrolowane są wymiary produktu.
+- Powyżej 0,5 kg zamówienie otrzymuje status wymagający kontroli.
+- Nie zmieniono rzeczywistej obliczonej wagi zamówienia.
+
+Weryfikacja statyczna: składnia Pythona i integralność ZIP sprawdzone.
+Pełny test GUI/Apilo wymaga uruchomienia na komputerze użytkownika.

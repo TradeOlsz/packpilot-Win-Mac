@@ -1,0 +1,14 @@
+PackPilot v77.7 – finalne dopracowanie głównego interfejsu
+
+- Poprawiono odstęp pomiędzy przyciskami „Usuń zaznaczone” i „Baza produktów”
+  przez jawne zewnętrzne marginesy zgodne z kierunkiem pakowania Tkinter.
+- Zachowano stałą hierarchię i rozmiary przycisków, zwiększono odstępy w górnym
+  panelu oraz poprawiono oddech filtrów.
+- Zachowano dotychczasową logikę zamówień, przewoźników, bazy produktów,
+  zapamiętywania reguł zestawów i komunikacji z rozszerzeniem Chrome.
+
+WERYFIKACJA
+- Składnia pliku Python: sprawdzona.
+- Integralność archiwum ZIP: sprawdzona.
+- EXE/DMG, uruchomienie GUI na Windows/macOS i pełny przepływ Apilo:
+  wymagają testu na docelowych komputerach; nie są deklarowane jako przetestowane.

@@ -1,0 +1,8 @@
+PackPilot v77.29
+
+Poprawka Black Arrow Diesel Skydd 1L:
+- Ten sam SKU może występować w ofercie pojedynczej i kartonie x12.
+- Waga fizycznej butelki 1L wynosi 1 kg.
+- Mnożnik z nazwy oferty jest mnożony przez ilość zamówioną w Apilo.
+- Stara błędna waga zapisana pod wspólnym SKU nie zawyża już zwykłych dwóch butelek do 10 kg.
+- Limity przewoźników i reguła gabarytu C od 8 kg pozostają bez zmian.

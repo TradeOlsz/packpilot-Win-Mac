@@ -1,0 +1,10 @@
+PackPilot v75.4 – przebudowa interfejsu bazy wiedzy i ujednolicenie motywu
+
+- Nowy panel bazy wiedzy produktów w CustomTkinter: lista z checkboxami, wyszukiwaniem i panelem szczegółów.
+- Wybór wspólnego profilu InPost A/B/C automatycznie podpowiada wymiary dla ORLEN, DPD, DHL i Pocztex.
+- Wyjątki dla przewoźników dostępne w sekcji zaawansowanej.
+- Zapis produktu i zbiorcze zatwierdzanie produktów zaznaczonych na liście.
+- Główny interfejs otrzymał spójną paletę grafitową z fioletowymi akcentami.
+- Zachowano lokalną bazę SQLite i dotychczasowe rozszerzenie Chrome.
+
+Uwaga: test składni i kontrola statyczna wykonane w środowisku roboczym. Pełny test GUI, Apilo i budowania EXE/DMG wymaga uruchomienia na Windows/macOS.

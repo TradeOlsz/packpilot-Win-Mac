@@ -1,0 +1,5 @@
+PackPilot v77.9.5
+- Karty produktów: status przeniesiony pod nazwę i EAN/SKU, aby nie był obcinany przy węższym panelu.
+- Selektor gabarytu InPost: jawna szerokość przycisków A/B/C, aby wszystkie trzy mieściły się w panelu.
+- Panel wagi ma stabilną szerokość, dzięki czemu panel gabarytu otrzymuje więcej miejsca.
+- Zachowano mechanikę, zapis i zatwierdzanie produktów.

@@ -1,0 +1,6 @@
+PackPilot v77.24
+
+- Lista zamówień pokazuje teraz wagę do nadania ograniczoną limitem przewoźnika.
+- Przy przekroczeniu limitu pokazuje dodatkowo rzeczywistą obliczoną wagę oraz limit.
+- Waga rzeczywista pozostaje zachowana wewnętrznie; do Apilo nadal przekazywana jest waga ograniczona limitem usługi.
+- Naprawiono niespójność między wagą widoczną w podsumowaniu a wagą przekazywaną do Apilo.

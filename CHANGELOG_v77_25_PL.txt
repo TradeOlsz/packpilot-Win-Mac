@@ -1,0 +1,7 @@
+PackPilot v77.25
+
+- Poprawiono rozpoznawanie mnożników w nazwach ofert, w tym „ZESTAW 2X ... 4L”.
+- Uwzględniane są oznaczenia szt., szt, sztuki i sztuk oraz jawne zestawy Nx.
+- Waga odczytana z nazwy ma pierwszeństwo przed wcześniejszą automatyczną/estymowaną wagą produktu.
+- Ręcznie zatwierdzona waga użytkownika nadal ma najwyższy priorytet i nie jest nadpisywana.
+- Ilość zamówiona w osobnej kolumnie nadal jest mnożona oddzielnie.

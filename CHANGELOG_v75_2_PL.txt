@@ -1,0 +1,8 @@
+PACKPILOT v75.2 – poprawki po testach
+
+- Waga kartonów: masa jednostkowa odczytywana również z SKU (np. 0,4KG) i mnożona przez liczbę sztuk w kartonie (12 x 0,4 kg = 4,8 kg).
+- Baza wiedzy: widoczne checkboxy przy produktach, Zaznacz wszystkie, Odznacz wszystkie i Zatwierdź zaznaczone.
+- Lista wiedzy: automatyczne ukrywanie nieaktualnych pozycji, gdy produkt ma już zapisany profil lub komplet wymiarów.
+- Uczenie: ręczna korekta pojedynczego produktu zapisuje profil globalny oraz wartość dla przewoźnika, na którym wykonano korektę.
+
+Wymagane dalsze testy na rzeczywistym Apilo i osobne budowanie instalatorów Windows/macOS.

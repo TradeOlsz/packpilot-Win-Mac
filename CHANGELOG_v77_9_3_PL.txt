@@ -1,0 +1,5 @@
+PackPilot v77.9.3
+- Zmniejszono wyłącznie zewnętrzny rozmiar okna Bazy produktów.
+- Zachowano rozmiary przycisków, pól, czcionek i elementów sterujących.
+- Panele listy i szczegółów pozostają przewijalne, aby układ się nie rozpadał.
+- Okno główne programu pozostaje bez zmian względem bazowej v77.9.

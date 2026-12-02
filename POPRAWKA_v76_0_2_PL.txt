@@ -1,0 +1,16 @@
+PackPilot v76.0 – poprawka błędu zapisu Bazy wiedzy produktów
+
+Naprawiono błąd SQLite „Incorrect number of bindings supplied” występujący podczas zapisywania produktu.
+
+Przyczyną była niespójność liczby przewoźników w formularzu i liczby kolumn w zapytaniach SQL:
+formularz przekazywał również wartość dla One Allegro, ale tabela products i product_packaging_rules
+oraz zapytania UPDATE/INSERT nie miały odpowiadającej jej kolumny.
+
+Dodano kolumnę carrier_one_allegro z migracją istniejących baz danych oraz uwzględniono ją
+w zapisie i aktualizacji profilu produktu. Pozostałe wartości przewoźników są zachowane.
+
+Weryfikacja:
+- kontrola składni Python: OK
+- test zapytań SQLite dla 6 przewoźników: OK
+- test utworzenia i aktualizacji rekordu: OK
+- interaktywny test GUI na Windows: nie wykonany

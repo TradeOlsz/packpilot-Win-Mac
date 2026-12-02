@@ -1,0 +1,12 @@
+PackPilot v75.1 – poprawki bazy wiedzy i profili pakowania
+
+- Nowe produkty pozostają w kolejce, jeśli program ma tylko wagę, ale nie zna gabarytu/profilu pakowania.
+- Ręczne zatwierdzenie produktu wymaga profilu A/B/C albo kompletu wymiarów.
+- Dodano ogólny profil pakowania produktu oraz osobne wyjątki dla InPost, ORLEN, DPD, DHL i Pocztex.
+- Ręczna decyzja dla pojedynczego produktu (jedna sztuka) zapisuje profil produktu, nie tylko kombinację zamówienia i przewoźnika.
+- Dodano obsługę Allegro MiniPrzesyłka Pocztex: 30x20x2 cm i maks. 0,1 kg; przekroczenie limitu wymaga ręcznej kontroli.
+- Dodano regułę InPost B dla połączenia olejów 4L+1L lub 5L+1L.
+- Okno generowania jest panelem wewnątrz głównego PackPilot.
+- Powiększono okno ręcznej edycji zamówienia i dodano masowe zatwierdzanie wcześniej uzupełnionych produktów.
+
+Ograniczenia: synchronizacja chmurowa nie jest skonfigurowana; wymaga backendu i danych dostępowych. Wymagane testy na rzeczywistym Apilo oraz osobno na macOS.

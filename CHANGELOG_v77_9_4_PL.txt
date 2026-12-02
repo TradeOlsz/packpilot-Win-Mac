@@ -1,0 +1,6 @@
+PackPilot v77.9.4
+- Okno Bazy produktów jest nieco węższe i niższe.
+- Dostosowano proporcje kolumn oraz szerokości logotypów/etykiet przewoźników.
+- Zachowano rozmiary głównych przycisków, pól i czcionek edycyjnych.
+- Poprawiono odstępy i zawijanie tekstu, aby układ nie był obcinany.
+- Okno główne programu nie zostało zmienione.

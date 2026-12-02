@@ -1,0 +1,6 @@
+PackPilot v77.26
+
+- Rozszerzono rozpoznawanie mnożników liczby fizycznych sztuk w nazwach produktów.
+- Obsługiwany jest zapis przedrostkowy (np. 2x produkt 4L), przyrostkowy (produkt 4L x2), zapis ze słowami sztuk/sztuki oraz zapis typu „sztuki x3”.
+- Liczba sztuk jest odczytywana dynamicznie; nie jest ograniczona do x2.
+- Ręczna korekta wagi pozostaje dostępna.

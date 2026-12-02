@@ -1,0 +1,18 @@
+PackPilot v77.0 – wygląd głównego okna i statusy kontroli
+
+WYGLĄD
+- Zachowano dotychczasowy układ głównego okna i tabelę zamówień.
+- Odświeżono ciemną paletę, nagłówek, odstępy, przyciski, filtry i zakładki w stylu Bazy wiedzy produktów.
+- Usunięto rakietę z nagłówka i ikonę aplikacji; pozostaje tekstowy znak PACKPILOT.
+- Produkty w zamówieniu są prezentowane jeden pod drugim w komórce listy.
+
+STATUSY I PRZEPŁYW
+- Zamówienia bez wymaganej wagi lub gabarytu oraz rzeczywiste błędy pozostają na liście głównej i są oznaczane na czerwono.
+- Zamówienia z uzupełnionymi danymi szacunkowymi mogą przejść do zakładki Wykonane / uzupełnione, ale pozostają pomarańczowe jako „Do sprawdzenia”.
+- Zamówienia wymagające sprawdzenia można edytować bezpośrednio w zakładce wykonanych (dwuklik lub przycisk „Edytuj wagę / gabaryt”).
+- Po zapisaniu korekty zamówienie zmienia status na zielony „Gotowe”.
+- Ręczna korekta jest zapamiętywana przez istniejący mechanizm uczenia; przy pojedynczym produkcie zapisuje także profil gabarytu produktu dla kolejnych zamówień.
+- Zachowano dotychczasową bazę danych i folder ApiloAutomat.
+
+UWAGA
+- To wydanie źródłowe. EXE i DMG nie zostały zbudowane ani przetestowane na Windows/macOS w tej sesji.

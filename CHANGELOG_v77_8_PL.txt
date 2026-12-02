@@ -1,0 +1,17 @@
+PackPilot v77.8 – poprawka wykrywania Allegro MiniPrzesyłka
+
+NAPRAWIONE
+- Wykrywanie usługi MiniPrzesyłka nie wymaga już słowa „Pocztex”.
+  Apilo/Allegro może przekazywać nazwę jako „Allegro MiniPrzesyłka”.
+- Nazwa usługi jest normalizowana (polskie znaki (w tym ł), spacje i znaki specjalne),
+  dzięki czemu „MiniPrzesyłka” jest rozpoznawana poprawnie.
+- Zwykła usługa „Allegro Kurier Pocztex pobrani” nadal nie jest MiniPrzesyłką.
+- Dla MiniPrzesyłki program ustawia 30x20x2 cm. Limit masy pozostaje 0,1 kg;
+  zamówienia przekraczające limit są oznaczane do kontroli, bez fałszowania wagi.
+
+TESTY STATYCZNE
+- „Allegro MiniPrzesyłka” -> rozpoznana jako MiniPrzesyłka.
+- „Allegro Mini Przesyłka” -> rozpoznana jako MiniPrzesyłka.
+- „Allegro Kurier Pocztex pobrani” -> nie jest MiniPrzesyłką.
+- Składnia Pythona i integralność ZIP -> sprawdzone.
+- Pełny test GUI/Apilo na Windows -> do wykonania na komputerze użytkownika.

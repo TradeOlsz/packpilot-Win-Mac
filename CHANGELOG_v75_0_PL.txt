@@ -1,0 +1,15 @@
+PackPilot v75.0 – pierwsza partia zmian z przeglądu wymagań
+
+- Okno postępu generowania przeniesione do głównego okna PackPilot.
+- Uporządkowane i powiększone okno ręcznej edycji zamówienia.
+- Baza wiedzy produktów: osobne zapamiętywanie gabarytu dla InPost, ORLEN, DPD, DHL i Pocztex.
+- Nowe produkty trafiają do kolejki wiedzy również wtedy, gdy pojemność (np. 1L) pozwala wyliczyć wagę domyślną.
+- Wyszukiwanie nowych produktów odbywa się w ograniczonej liczbie wątków w tle; wyniki pozostają do zatwierdzenia.
+- Wyszukiwanie może zapisać tylko jawnie oznaczone wymiary, powiązane z EAN lub zgodne w dwóch niezależnych źródłach.
+- Potwierdzona waga produktu ma pierwszeństwo przed szacunkiem z pojemności w nazwie.
+- Allegro MiniPrzesyłka Pocztex ma osobną regułę 30x20x2 cm / 0,1 kg; przekroczenie limitu blokuje automatyczne uzupełnienie.
+- InPost: kombinacje olejów 4L+1L i 5L+1L otrzymują gabaryt B.
+- Zamówienia przekraczające 20 kg są dzielone obliczeniowo na równomierne części (np. 24 kg -> 2 x 12 kg).
+- Naprawiono użycie cursor.rowcount w zapisie produktów, które mogło blokować zapis/aktualizację.
+
+Uwaga: synchronizacja chmurowa Windows/Mac wymaga skonfigurowania centralnego backendu i danych dostępowych; nie jest aktywowana samym podbiciem wersji.

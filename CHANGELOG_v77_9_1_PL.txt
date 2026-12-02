@@ -1,0 +1,4 @@
+PackPilot v77.9.1 – dopasowanie rozmiaru okien
+- Główne okno startuje w rozmiarze dopasowanym do rozdzielczości ekranu.
+- Baza produktów stosuje analogiczne dopasowanie.
+- Zachowano oryginalną bazę v77.9 i mechanikę programu.

@@ -1,0 +1,11 @@
+PackPilot v77.1 – poprawki automatycznego uzupełniania
+
+1. Import zamówień nie wykonuje już synchronicznych wyszukiwań internetowych dla każdego nowego SKU. Wyszukiwania sieciowe nie blokują przygotowania partii ani rozpoczęcia pracy w Apilo.
+2. Nieznana waga otrzymuje dodatnią wartość zastępczą 0,1 kg/szt. i status czerwony wymagający kontroli. Wartość jest widoczna i wysyłana do formularza Apilo, nie jest uznawana za wagę potwierdzoną.
+3. Nieznany gabaryt otrzymuje propozycję B (InPost) lub 30x20x15 cm (pozostali przewoźnicy), z czerwonym statusem kontroli.
+4. Allegro MiniPrzesyłka Pocztex zawsze otrzymuje proponowane wymiary 30x20x2 cm. Przekroczenie limitów usługi jest oznaczane na czerwono, ale nie powoduje pozostawienia pustego pola.
+5. Niepewne zamówienia są wysyłane do Apilo z wypełnioną wagą i gabarytem. Po potwierdzeniu wpisania trafiają do zakładki Wykonane z czerwonym statusem kontroli.
+6. Ręczna akceptacja/poprawa wagi i gabarytu czyści status kontroli i zapisuje regułę produktu, aby kolejne zamówienia korzystały z poprawionych danych.
+7. Status pomarańczowy pozostaje dla propozycji gabarytu wymagającej zwykłej weryfikacji; status czerwony oznacza wartość zastępczą lub krytyczne ograniczenie do sprawdzenia.
+
+Uwaga: 0,1 kg i B/30x20x15 są wartościami zastępczymi do kontroli, a nie potwierdzeniem rzeczywistej masy ani fizycznego dopasowania paczki.
