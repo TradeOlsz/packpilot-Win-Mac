@@ -88,9 +88,72 @@ do
 done
 
 # ------------------------------------------------------------
+# PYTHON INFORMATION
+# ------------------------------------------------------------
+
+echo ""
+echo "=== Checking Python ==="
+
+python3 --version
+
+python3 -c "
+import sys
+import platform
+
+print('Python version:', sys.version)
+print('Python architecture:', platform.machine())
+print('Python executable:', sys.executable)
+"
+
+# ------------------------------------------------------------
+# ENSURE TKINTER SUPPORT
+# ------------------------------------------------------------
+
+echo ""
+echo "=========================================="
+echo " CHECKING TKINTER SUPPORT"
+echo "=========================================="
+
+if ! python3 -c "import _tkinter; import tkinter" 2>/dev/null; then
+
+    echo "Tkinter is missing."
+
+    if [[ "$ARCH" != "arm64" ]]; then
+        echo "ERROR: Tkinter is missing on Intel runner."
+        echo "Check the Python installation."
+        exit 1
+    fi
+
+    if ! command -v brew >/dev/null 2>&1; then
+        echo "ERROR: Homebrew is not available on GetMac."
+        exit 1
+    fi
+
+    PYTHON_VERSION="$(python3 -c \
+        'import sys; print(f"{sys.version_info.major}.{sys.version_info.minor}")')"
+
+    echo "Detected Python: $PYTHON_VERSION"
+    echo "Installing matching Tcl/Tk support..."
+
+    brew install "python-tk@${PYTHON_VERSION}"
+
+fi
+
+# Verify Tkinter after installation.
+
+if ! python3 -c "import _tkinter; import tkinter"; then
+    echo "ERROR: Tkinter is still unavailable."
+    echo "Python: $(python3 --version)"
+    exit 1
+fi
+
+echo "Tkinter support confirmed."
+
+# ------------------------------------------------------------
 # CREATE NATIVE MACOS ICON
 # ------------------------------------------------------------
 
+echo ""
 echo "=== Creating macOS icon ==="
 
 ICONSET="branding/PackPilot.iconset"
@@ -135,6 +198,15 @@ source "$BUILD_VENV/bin/activate"
 
 python --version
 
+# Verify Tkinter inside virtual environment.
+
+echo ""
+echo "=== Verifying Tkinter in virtual environment ==="
+
+python -c "import _tkinter; import tkinter"
+
+echo "Tkinter available inside build environment."
+
 # ------------------------------------------------------------
 # INSTALL PINNED PIP
 # ------------------------------------------------------------
@@ -160,12 +232,17 @@ echo "=========================================="
 echo ""
 echo "=== Python information ==="
 
-python -c "import sys, platform; print('Python:', sys.version); print('Architecture:', platform.machine()); print('Executable:', sys.executable)"
+python -c "
+import sys
+import platform
+
+print('Python:', sys.version)
+print('Architecture:', platform.machine())
+print('Executable:', sys.executable)
+"
 
 echo ""
 echo "=== Pip configuration ==="
-
-# Show configuration while masking credentials in URLs.
 
 python -m pip config debug 2>&1 | python -c '
 import sys, re
@@ -195,10 +272,6 @@ echo "=== End of diagnostics ==="
 echo ""
 echo "=== Installing PackPilot build requirements ==="
 
-# Use official PyPI.
-# Ignore external pip configuration.
-# Keep TLS and SHA256 verification enabled.
-
 env \
     -u PIP_REQUIRE_HASHES \
     -u PIP_INDEX_URL \
@@ -221,6 +294,8 @@ echo "=== Verifying installed dependencies ==="
 python -m pip check
 
 python -c "
+import _tkinter
+import tkinter
 import PyInstaller
 import PIL
 import customtkinter
