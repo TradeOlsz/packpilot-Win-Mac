@@ -5,7 +5,7 @@ ROOT="$(cd "$(dirname "$0")/.." && pwd)"
 cd "$ROOT"
 
 VERSION="$(tr -d '[:space:]' < PackPilot/VERSION.txt)"
-if [[ "$VERSION" != "v77.29" ]]; then
+if [[ "$VERSION" != "77.29" ]]; then
   echo "Nieoczekiwana wersja PackPilot: $VERSION (oczekiwano v77.29)."
   exit 1
 fi
