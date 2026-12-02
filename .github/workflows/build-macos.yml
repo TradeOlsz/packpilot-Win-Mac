@@ -1,0 +1,58 @@
+
+name: Build PackPilot v77.29 macOS DMG
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  build-macos:
+    strategy:
+      fail-fast: false
+      max-parallel: 1
+      matrix:
+        include:
+          - runner: macos-26
+            arch: arm64
+            artifact: Apple-Silicon
+          - runner: macos-15-intel
+            arch: x86_64
+            artifact: Intel
+
+    runs-on: ${{ matrix.runner }}
+
+    steps:
+      - name: Checkout source
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Verify native architecture
+        run: |
+          echo "Runner: ${{ matrix.runner }}"
+          echo "Target: ${{ matrix.arch }}"
+          echo "Actual: $(uname -m)"
+          test "$(uname -m)" = "${{ matrix.arch }}"
+
+      - name: Build native macOS app and DMG
+        run: |
+          chmod +x macOS/build_macos.command
+          macOS/build_macos.command
+
+      - name: Verify DMG
+        run: |
+          test -f "dist/PackPilot_v77.29_macOS_${{ matrix.arch }}.dmg"
+          hdiutil verify "dist/PackPilot_v77.29_macOS_${{ matrix.arch }}.dmg"
+          ls -lh "dist/PackPilot_v77.29_macOS_${{ matrix.arch }}.dmg"
+
+      - name: Upload DMG artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: PackPilot-v77.29-macOS-${{ matrix.artifact }}
+          path: dist/PackPilot_v77.29_macOS_${{ matrix.arch }}.dmg
+          if-no-files-found: error
