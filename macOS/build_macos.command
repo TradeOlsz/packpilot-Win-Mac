@@ -1,73 +1,275 @@
+
 #!/bin/bash
-set -euo pipefail
+set -Eeuo pipefail
+
+# ============================================================
+# PackPilot v77.29 - Native macOS Build
+# Apple Silicon (ARM64) + Intel (x86_64)
+# ============================================================
 
 ROOT="$(cd "$(dirname "$0")/.." && pwd)"
 cd "$ROOT"
 
-VERSION="$(tr -d '[:space:]' < PackPilot/VERSION.txt)"
+# ------------------------------------------------------------
+# VERSION CHECK
+# ------------------------------------------------------------
+
+VERSION_FILE="PackPilot/VERSION.txt"
+
+if [[ ! -f "$VERSION_FILE" ]]; then
+    echo "ERROR: Brak pliku $VERSION_FILE"
+    exit 1
+fi
+
+VERSION="$(tr -d '[:space:]' < "$VERSION_FILE")"
+
 if [[ "$VERSION" != "77.29" ]]; then
-  echo "Nieoczekiwana wersja PackPilot: $VERSION (oczekiwano 77.29)."
-  exit 1
+    echo "ERROR: Nieoczekiwana wersja PackPilot: $VERSION"
+    echo "Oczekiwana wersja: 77.29"
+    exit 1
+fi
+
+# ------------------------------------------------------------
+# NATIVE ARCHITECTURE
+# ------------------------------------------------------------
+
+if [[ "$(uname -s)" != "Darwin" ]]; then
+    echo "ERROR: Ten skrypt wymaga macOS."
+    exit 1
 fi
 
 ARCH="$(uname -m)"
+
 case "$ARCH" in
-  arm64|x86_64) ;;
-  *) echo "Nieobsługiwana architektura macOS: $ARCH"; exit 1 ;;
+    arm64)
+        echo "Target: Apple Silicon ARM64"
+        ;;
+    x86_64)
+        echo "Target: Intel x86_64"
+        ;;
+    *)
+        echo "ERROR: Nieobsługiwana architektura: $ARCH"
+        exit 1
+        ;;
 esac
 
-echo "=== PackPilot ${VERSION} — budowanie macOS ($ARCH) ==="
+echo ""
+echo "=========================================="
+echo " PackPilot $VERSION - macOS BUILD"
+echo " Architecture: $ARCH"
+echo "=========================================="
+echo ""
 
-if [[ "$(uname -s)" != "Darwin" ]]; then
-  echo "Ten skrypt musi być uruchomiony na macOS."
-  exit 1
-fi
+# ------------------------------------------------------------
+# CHECK REQUIRED TOOLS
+# ------------------------------------------------------------
 
-command -v python3 >/dev/null || { echo "Brak Python 3. Zainstaluj Python 3.11+."; exit 1; }
-command -v sips >/dev/null || { echo "Brak narzędzia sips."; exit 1; }
-command -v iconutil >/dev/null || { echo "Brak narzędzia iconutil."; exit 1; }
-command -v hdiutil >/dev/null || { echo "Brak narzędzia hdiutil."; exit 1; }
+for TOOL in python3 sips iconutil hdiutil file lipo; do
+    if ! command -v "$TOOL" >/dev/null 2>&1; then
+        echo "ERROR: Brak wymaganego narzędzia: $TOOL"
+        exit 1
+    fi
+done
 
-# Build the native macOS .icns file from the repository's PackPilot PNG icon.
+# ------------------------------------------------------------
+# CHECK SOURCE FILES
+# ------------------------------------------------------------
+
+for SOURCE in \
+    branding/PackPilot.png \
+    PackPilot/chrome_extension \
+    packaging/build-requirements.txt \
+    packaging/ApiloAutomat.spec
+do
+    if [[ ! -e "$SOURCE" ]]; then
+        echo "ERROR: Brak wymaganego pliku lub folderu: $SOURCE"
+        exit 1
+    fi
+done
+
+# ------------------------------------------------------------
+# CREATE NATIVE MACOS ICON
+# ------------------------------------------------------------
+
+echo "=== Creating macOS icon ==="
+
 ICONSET="branding/PackPilot.iconset"
+
 rm -rf "$ICONSET"
 mkdir -p "$ICONSET"
-for size in 16 32 128 256 512; do
-  sips -z "$size" "$size" branding/PackPilot.png --out "$ICONSET/icon_${size}x${size}.png" >/dev/null
-  double=$((size * 2))
-  sips -z "$double" "$double" branding/PackPilot.png --out "$ICONSET/icon_${size}x${size}@2x.png" >/dev/null
+
+for SIZE in 16 32 128 256 512; do
+
+    DOUBLE=$((SIZE * 2))
+
+    sips -z "$SIZE" "$SIZE" \
+        branding/PackPilot.png \
+        --out "$ICONSET/icon_${SIZE}x${SIZE}.png" >/dev/null
+
+    sips -z "$DOUBLE" "$DOUBLE" \
+        branding/PackPilot.png \
+        --out "$ICONSET/icon_${SIZE}x${SIZE}@2x.png" >/dev/null
+
 done
+
 iconutil -c icns "$ICONSET" -o branding/PackPilot.icns
+
 rm -rf "$ICONSET"
 
-python3 -m venv .build-venv
-source .build-venv/bin/activate
-python -m pip install --upgrade "pip==25.0.1"
-python -m pip install -r packaging/build-requirements.txt
-PACKPILOT_TARGET_ARCH="$ARCH" python -m PyInstaller --noconfirm --clean packaging/ApiloAutomat.spec
+echo "macOS icon created successfully."
+
+# ------------------------------------------------------------
+# PYTHON BUILD ENVIRONMENT
+# ------------------------------------------------------------
+
+echo ""
+echo "=== Preparing Python environment ==="
+
+BUILD_VENV=".build-venv"
+
+rm -rf "$BUILD_VENV"
+
+python3 -m venv "$BUILD_VENV"
+
+source "$BUILD_VENV/bin/activate"
+
+python --version
+
+# IMPORTANT:
+# Keep pip pinned to avoid downloading newer pip versions
+# and the SHA256 mismatch encountered in GitHub Actions.
+
+echo "=== Installing pinned pip 25.0.1 ==="
+
+python -m pip install \
+    --no-cache-dir \
+    "pip==25.0.1"
+
+python -m pip --version
+
+# ------------------------------------------------------------
+# INSTALL BUILD REQUIREMENTS
+# ------------------------------------------------------------
+
+echo ""
+echo "=== Installing PackPilot build requirements ==="
+
+python -m pip install \
+    --no-cache-dir \
+    -r packaging/build-requirements.txt
+
+# ------------------------------------------------------------
+# BUILD PACKPILOT APPLICATION
+# ------------------------------------------------------------
+
+echo ""
+echo "=== Building PackPilot $VERSION ==="
+
+export PACKPILOT_TARGET_ARCH="$ARCH"
+
+python -m PyInstaller \
+    --noconfirm \
+    --clean \
+    packaging/ApiloAutomat.spec
+
 APP="dist/PackPilot.app"
-if [ ! -d "$APP" ]; then
-  echo "Nie znaleziono aplikacji .app po budowaniu."
-  exit 1
+
+if [[ ! -d "$APP" ]]; then
+    echo "ERROR: Nie znaleziono aplikacji:"
+    echo "$APP"
+    exit 1
 fi
 
-# The spec already bundles this extension in Contents/Resources.
-# Copy it explicitly as a defensive check using the current source path.
+# ------------------------------------------------------------
+# CHROME EXTENSION
+# ------------------------------------------------------------
+
+echo ""
+echo "=== Installing Chrome extension ==="
+
 mkdir -p "$APP/Contents/Resources"
-rm -rf "$APP/Contents/Resources/chrome_extension"
-cp -R "PackPilot/chrome_extension" "$APP/Contents/Resources/chrome_extension"
 
-# Verify that the main executable exists and matches this runner architecture.
-EXECUTABLE="$APP/Contents/MacOS/PackPilot"
-if [ ! -f "$EXECUTABLE" ]; then
-  echo "Nie znaleziono pliku wykonywalnego: $EXECUTABLE"
-  exit 1
+rm -rf "$APP/Contents/Resources/chrome_extension"
+
+cp -R \
+    "PackPilot/chrome_extension" \
+    "$APP/Contents/Resources/chrome_extension"
+
+if [[ ! -d "$APP/Contents/Resources/chrome_extension" ]]; then
+    echo "ERROR: Chrome extension was not copied."
+    exit 1
 fi
+
+echo "Chrome extension included successfully."
+
+# ------------------------------------------------------------
+# VERIFY EXECUTABLE ARCHITECTURE
+# ------------------------------------------------------------
+
+echo ""
+echo "=== Verifying executable ==="
+
+EXECUTABLE="$APP/Contents/MacOS/PackPilot"
+
+if [[ ! -f "$EXECUTABLE" ]]; then
+    echo "ERROR: Brak pliku wykonywalnego:"
+    echo "$EXECUTABLE"
+    exit 1
+fi
+
 file "$EXECUTABLE"
+
 lipo "$EXECUTABLE" -verify_arch "$ARCH"
 
+echo "Architecture verification successful: $ARCH"
+
+# ------------------------------------------------------------
+# CREATE DMG
+# ------------------------------------------------------------
+
+echo ""
+echo "=== Creating DMG installer ==="
+
 DMG="dist/PackPilot_${VERSION}_macOS_${ARCH}.dmg"
+
 rm -f "$DMG"
-hdiutil create -volname "PackPilot" -srcfolder "$APP" -ov -format UDZO "$DMG"
-echo "Gotowe: $DMG"
-echo "Uwaga: aplikacja nie jest jeszcze podpisana certyfikatem Developer ID ani notaryzowana."
+
+hdiutil create \
+    -volname "PackPilot" \
+    -srcfolder "$APP" \
+    -ov \
+    -format UDZO \
+    "$DMG"
+
+# ------------------------------------------------------------
+# VERIFY DMG
+# ------------------------------------------------------------
+
+echo ""
+echo "=== Verifying DMG ==="
+
+if [[ ! -f "$DMG" ]]; then
+    echo "ERROR: DMG was not created."
+    exit 1
+fi
+
+hdiutil verify "$DMG"
+
+echo ""
+echo "=========================================="
+echo " BUILD COMPLETED SUCCESSFULLY"
+echo "=========================================="
+echo ""
+echo "Version: $VERSION"
+echo "Architecture: $ARCH"
+echo "DMG: $DMG"
+echo ""
+
+ls -lh "$DMG"
+
+echo ""
+echo "NOTE:"
+echo "Application is not signed with Developer ID"
+echo "and has not been notarized by Apple."
+echo ""
+echo "PackPilot $VERSION build finished."
