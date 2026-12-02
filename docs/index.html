@@ -1,3 +1,4 @@
+
 <!DOCTYPE html>
 <html lang="pl">
 <head>
@@ -63,7 +64,6 @@ h1 span{background:linear-gradient(90deg,#a88aff,#5da5ff);-webkit-background-cli
   background:linear-gradient(100deg,#8057ff,#477dff);transition:.2s
 }
 .btn:hover{filter:brightness(1.15);transform:scale(1.015)}
-.btn.disabled{background:#30374a;color:#9ba4bb;cursor:not-allowed;pointer-events:none}
 .note{
   margin-top:28px;padding:17px 19px;border-radius:13px;background:#151c2b;
   border:1px solid var(--line);color:var(--muted);font-size:13px;line-height:1.7
@@ -75,7 +75,8 @@ h1 span{background:linear-gradient(90deg,#a88aff,#5da5ff);-webkit-background-cli
 footer{text-align:center;padding:30px 20px;color:#737e96;font-size:12px;border-top:1px solid #ffffff10}
 @media(max-width:650px){
   header{padding:20px 16px}main{padding:55px 17px 35px}
-  .downloads,.steps{grid-template-columns:1fr}.version{font-size:11px}
+  .downloads,.steps{grid-template-columns:1fr}
+  .version{font-size:11px}
 }
 </style>
 </head>
@@ -85,47 +86,61 @@ footer{text-align:center;padding:30px 20px;color:#737e96;font-size:12px;border-t
   <section class="hero">
     <div class="tag">AUTOMATYZACJA DLA APILO</div>
     <h1>Automatyzacja<br><span>wysyłek w Apilo</span></h1>
-    <p class="subtitle">Pobierz PackPilot i przyspiesz przygotowywanie przesyłek.
-      Automatyczne uzupełnianie wagi i gabarytów na podstawie produktów oraz własnych zasad pakowania.</p>
+    <p class="subtitle">
+      Pobierz PackPilot i przyspiesz przygotowywanie przesyłek.
+      Automatyczne uzupełnianie wagi i gabarytów na podstawie produktów
+      oraz własnych zasad pakowania.
+    </p>
   </section>
 
   <h2 class="section-title">Pobierz PackPilot</h2>
   <p class="section-sub">Wybierz wersję odpowiednią dla swojego urządzenia.</p>
 
   <section class="downloads">
+
+    <!-- WINDOWS -->
     <article class="card primary">
       <div class="icon" aria-label="Windows">
-        <svg viewBox="0 0 24 24" fill="currentColor" role="img">
+        <svg viewBox="0 0 24 24" fill="currentColor">
           <path d="M2 4.2 10.7 3v8.4H2V4.2Zm9.7-1.35L22 1.5v9.9H11.7V2.85ZM2 12.6h8.7V21L2 19.8v-7.2Zm9.7 0H22v9.9l-10.3-1.35V12.6Z"/>
         </svg>
       </div>
       <h3>Windows 10 / 11</h3>
       <p>Instalator dla komputerów z systemem Windows.</p>
-      <a class="btn" href="https://github.com/TradeOlsz/PackPilot2/releases/download/v77.20/PackPilot_Setup_v77.20.exe">Pobierz na Windows ↓</a>
+      <a class="btn" href="https://github.com/TradeOlsz/packpilot-Win-Mac/releases/download/v77.29/PackPilot_Setup_v77.29.exe">
+        Pobierz na Windows ↓
+      </a>
     </article>
 
+    <!-- MAC INTEL -->
     <article class="card">
       <div class="icon" aria-label="Apple macOS">
-        <svg viewBox="0 0 24 24" fill="currentColor" role="img">
+        <svg viewBox="0 0 24 24" fill="currentColor">
           <path d="M16.6 12.8c0-2 1.65-2.95 1.73-3-.94-1.37-2.4-1.56-2.9-1.58-1.23-.13-2.4.73-3.03.73-.62 0-1.58-.71-2.6-.69-1.34.02-2.58.78-3.27 1.98-1.4 2.43-.36 6.03 1 8 .67.96 1.46 2.04 2.5 2 .99-.04 1.37-.64 2.58-.64 1.2 0 1.55.64 2.6.62 1.08-.02 1.76-.98 2.42-1.95.76-1.1 1.07-2.17 1.09-2.23-.02-.01-2.1-.81-2.12-3.24ZM14.6 6.7c.55-.67.92-1.6.82-2.53-.8.03-1.77.54-2.34 1.2-.51.59-.96 1.53-.84 2.43.89.07 1.8-.45 2.36-1.1Z"/>
         </svg>
       </div>
       <h3>Mac — Intel</h3>
       <p>Wersja DMG dla komputerów Mac z procesorem Intel.</p>
-      <a class="btn" href="https://github.com/TradeOlsz/PackPilot2/releases/download/v77.20/PackPilot_v77.20_macOS_x86_64.dmg">Pobierz na Mac Intel ↓</a>
+      <a class="btn" href="https://github.com/TradeOlsz/packpilot-Win-Mac/releases/download/v77.29/PackPilot_77.29_macOS_x86_64.dmg">
+        Pobierz na Mac Intel ↓
+      </a>
     </article>
 
+    <!-- MAC APPLE SILICON -->
     <article class="card">
       <div class="icon" aria-label="Apple macOS">
-        <svg viewBox="0 0 24 24" fill="currentColor" role="img">
+        <svg viewBox="0 0 24 24" fill="currentColor">
           <path d="M16.6 12.8c0-2 1.65-2.95 1.73-3-.94-1.37-2.4-1.56-2.9-1.58-1.23-.13-2.4.73-3.03.73-.62 0-1.58-.71-2.6-.69-1.34.02-2.58.78-3.27 1.98-1.4 2.43-.36 6.03 1 8 .67.96 1.46 2.04 2.5 2 .99-.04 1.37-.64 2.58-.64 1.2 0 1.55.64 2.6.62 1.08-.02 1.76-.98 2.42-1.95.76-1.1 1.07-2.17 1.09-2.23-.02-.01-2.1-.81-2.12-3.24ZM14.6 6.7c.55-.67.92-1.6.82-2.53-.8.03-1.77.54-2.34 1.2-.51.59-.96 1.53-.84 2.43.89.07 1.8-.45 2.36-1.1Z"/>
         </svg>
       </div>
       <h3>Mac — Apple Silicon</h3>
-      <p>Dla procesorów Apple M1, M2, M3 i M4.</p>
-      <a class="btn disabled" href="#" aria-disabled="true">W przygotowaniu</a>
+      <p>Dla procesorów Apple M1, M2, M3, M4 i nowszych.</p>
+      <a class="btn" href="https://github.com/TradeOlsz/packpilot-Win-Mac/releases/download/v77.29/PackPilot_77.29_macOS_arm64.dmg">
+        Pobierz na Mac Apple Silicon ↓
+      </a>
     </article>
 
+    <!-- CHROME EXTENSION -->
     <article class="card">
       <div class="icon" aria-label="Google Chrome">
         <svg viewBox="0 0 48 48" role="img">
@@ -139,22 +154,40 @@ footer{text-align:center;padding:30px 20px;color:#737e96;font-size:12px;border-t
       </div>
       <h3>Rozszerzenie Google Chrome</h3>
       <p>Dodatek łączący PackPilot z otwartą stroną Apilo.</p>
-      <a class="btn" href="https://github.com/TradeOlsz/PackPilot2/releases/download/v77.20/PackPilot-Chrome-Extension-v77.20.zip">Pobierz rozszerzenie ↓</a>
+      <a class="btn" href="https://github.com/TradeOlsz/packpilot-Win-Mac/releases/download/v77.29/PackPilot-Chrome-Extension-v77.29.zip">
+        Pobierz rozszerzenie ↓
+      </a>
     </article>
+
   </section>
 
-  <div class="note"><b>Ważne:</b> Rozszerzenie Chrome jest dodatkiem do aplikacji PackPilot, a nie samodzielnym programem.
-    Po pobraniu ZIP rozpakuj go i załaduj folder rozszerzenia przez stronę <b>chrome://extensions</b>,
-    włączając wcześniej tryb programisty.</div>
+  <div class="note">
+    <b>Ważne:</b> Rozszerzenie Chrome jest dodatkiem do aplikacji PackPilot,
+    a nie samodzielnym programem. Po pobraniu ZIP rozpakuj go i załaduj
+    folder zawierający manifest.json przez stronę <b>chrome://extensions</b>,
+    włączając wcześniej tryb programisty.
+  </div>
 
   <h2 class="section-title">Jak rozpocząć?</h2>
   <div class="steps">
-    <div class="step"><b>01 — Pobierz</b><p>Wybierz instalator odpowiedni dla swojego systemu.</p></div>
-    <div class="step"><b>02 — Zainstaluj</b><p>Uruchom instalator i postępuj zgodnie z instrukcjami.</p></div>
-    <div class="step"><b>03 — Połącz z Apilo</b><p>Uruchom PackPilot i przygotuj rozszerzenie Chrome.</p></div>
+    <div class="step">
+      <b>01 — Pobierz</b>
+      <p>Wybierz instalator odpowiedni dla swojego systemu.</p>
+    </div>
+    <div class="step">
+      <b>02 — Zainstaluj</b>
+      <p>Uruchom instalator i postępuj zgodnie z instrukcjami.</p>
+    </div>
+    <div class="step">
+      <b>03 — Połącz z Apilo</b>
+      <p>Uruchom PackPilot i przygotuj rozszerzenie Chrome.</p>
+    </div>
   </div>
 </main>
 
-<footer>PackPilot © 2026 · Oficjalna strona pobierania</footer>
+<footer>
+  PackPilot © 2026 · Oficjalna strona pobierania
+</footer>
+
 </body>
 </html>
