@@ -149,14 +149,55 @@ python -m pip install \
 python -m pip --version
 
 # ------------------------------------------------------------
+# PIP DIAGNOSTICS
+# ------------------------------------------------------------
+
+echo ""
+echo "=========================================="
+echo " PIP CONFIGURATION DIAGNOSTICS"
+echo "=========================================="
+
+echo ""
+echo "=== Python information ==="
+
+python -c "import sys, platform; print('Python:', sys.version); print('Architecture:', platform.machine()); print('Executable:', sys.executable)"
+
+echo ""
+echo "=== Pip configuration ==="
+
+# Show configuration while masking credentials in URLs.
+
+python -m pip config debug 2>&1 | python -c '
+import sys, re
+for line in sys.stdin:
+    line = re.sub(r"(https?://)[^/@\s]+@", r"\1[REDACTED]@", line)
+    line = re.sub(r"(?i)(password|token|secret|api[_-]?key)(\s*[=:]\s*)\S+", r"\1\2[REDACTED]", line)
+    print(line, end="")
+'
+
+echo ""
+echo "=== Pip-related environment variable names ==="
+
+env | cut -d= -f1 | grep -E '^(PIP|UV)_' || true
+
+echo ""
+echo "=== Build requirements ==="
+
+cat packaging/build-requirements.txt
+
+echo ""
+echo "=== End of diagnostics ==="
+
+# ------------------------------------------------------------
 # INSTALL BUILD REQUIREMENTS
 # ------------------------------------------------------------
 
 echo ""
 echo "=== Installing PackPilot build requirements ==="
 
-# Use official PyPI and ignore external pip configuration.
-# TLS and SHA256 verification remain enabled.
+# Use official PyPI.
+# Ignore external pip configuration.
+# Keep TLS and SHA256 verification enabled.
 
 env \
     -u PIP_REQUIRE_HASHES \
@@ -169,6 +210,26 @@ env \
     -r packaging/build-requirements.txt
 
 echo "Build requirements installed successfully."
+
+# ------------------------------------------------------------
+# VERIFY BUILD REQUIREMENTS
+# ------------------------------------------------------------
+
+echo ""
+echo "=== Verifying installed dependencies ==="
+
+python -m pip check
+
+python -c "
+import PyInstaller
+import PIL
+import customtkinter
+import ttkbootstrap
+import openpyxl
+import xlrd
+
+print('All PackPilot build dependencies imported successfully.')
+"
 
 # ------------------------------------------------------------
 # BUILD PACKPILOT APPLICATION
@@ -282,6 +343,6 @@ ls -lh "$DMG"
 echo ""
 echo "NOTE:"
 echo "Application is not signed with Developer ID"
-echo "and has not been notarized by Apple."
+echo "and has not been notarized."
 echo ""
 echo "PackPilot $VERSION build finished."
