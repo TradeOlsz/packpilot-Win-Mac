@@ -28,13 +28,28 @@ jobs:
       - name: Checkout source
         uses: actions/checkout@v4
 
-      - name: Set up Python
+      # Intel - standard Python installation
+      - name: Set up Python (Intel)
+        if: matrix.arch == 'x86_64'
         uses: actions/setup-python@v6
         with:
           python-version: "3.12"
           pip-version: "25.0.1"
 
+      # Apple Silicon - use native GetMac Python
+      - name: Verify Python on GetMac
+        if: matrix.arch == 'arm64'
+        shell: bash
+        run: |
+          echo "Checking native GetMac Python..."
+          command -v python3
+          python3 --version
+          python3 -c 'import sys; assert sys.version_info >= (3, 12), "Python 3.12+ required"'
+          python3 -m venv --help >/dev/null
+          echo "GetMac Python is ready."
+
       - name: Verify native architecture
+        shell: bash
         run: |
           echo "Runner: ${{ matrix.runner }}"
           echo "Target: ${{ matrix.arch }}"
@@ -42,15 +57,18 @@ jobs:
           test "$(uname -m)" = "${{ matrix.arch }}"
 
       - name: Build native macOS app and DMG
+        shell: bash
         run: |
           chmod +x macOS/build_macos.command
-          macOS/build_macos.command
+          ./macOS/build_macos.command
 
       - name: Verify DMG
+        shell: bash
         run: |
-          test -f "dist/PackPilot_77.29_macOS_${{ matrix.arch }}.dmg"
-          hdiutil verify "dist/PackPilot_77.29_macOS_${{ matrix.arch }}.dmg"
-          ls -lh "dist/PackPilot_77.29_macOS_${{ matrix.arch }}.dmg"
+          DMG="dist/PackPilot_77.29_macOS_${{ matrix.arch }}.dmg"
+          test -f "$DMG"
+          hdiutil verify "$DMG"
+          ls -lh "$DMG"
 
       - name: Upload DMG artifact
         uses: actions/upload-artifact@v4
@@ -58,3 +76,4 @@ jobs:
           name: PackPilot-v77.29-macOS-${{ matrix.artifact }}
           path: dist/PackPilot_77.29_macOS_${{ matrix.arch }}.dmg
           if-no-files-found: error
+          retention-days: 30
