@@ -1,5 +1,5 @@
 
-name: Build PackPilot v77.29 macOS Apple Silicon
+name: Build PackPilot v77.29 macOS DMG
 
 on:
   workflow_dispatch:
@@ -8,8 +8,21 @@ permissions:
   contents: read
 
 jobs:
-  build-macos-arm64:
-    runs-on: macos-15
+  build-macos:
+    strategy:
+      fail-fast: false
+      max-parallel: 2
+      matrix:
+        include:
+          - runner: macos-15
+            arch: arm64
+            artifact: Apple-Silicon
+
+          - runner: macos-15-intel
+            arch: x86_64
+            artifact: Intel
+
+    runs-on: ${{ matrix.runner }}
 
     steps:
       - name: Checkout source
@@ -20,12 +33,12 @@ jobs:
         with:
           python-version: "3.12"
 
-      - name: Verify Apple Silicon architecture
+      - name: Verify native architecture
         run: |
-          echo "Runner: macos-15"
-          echo "Target: Apple Silicon ARM64"
+          echo "Runner: ${{ matrix.runner }}"
+          echo "Target: ${{ matrix.arch }}"
           echo "Actual: $(uname -m)"
-          test "$(uname -m)" = "arm64"
+          test "$(uname -m)" = "${{ matrix.arch }}"
 
       - name: Build native macOS app and DMG
         run: |
@@ -34,13 +47,13 @@ jobs:
 
       - name: Verify DMG
         run: |
-          test -f "dist/PackPilot_v77.29_macOS_arm64.dmg"
-          hdiutil verify "dist/PackPilot_v77.29_macOS_arm64.dmg"
-          ls -lh "dist/PackPilot_v77.29_macOS_arm64.dmg"
+          test -f "dist/PackPilot_77.29_macOS_${{ matrix.arch }}.dmg"
+          hdiutil verify "dist/PackPilot_77.29_macOS_${{ matrix.arch }}.dmg"
+          ls -lh "dist/PackPilot_77.29_macOS_${{ matrix.arch }}.dmg"
 
       - name: Upload DMG artifact
         uses: actions/upload-artifact@v4
         with:
-          name: PackPilot-v77.29-macOS-Apple-Silicon
-          path: dist/PackPilot_v77.29_macOS_arm64.dmg
+          name: PackPilot-v77.29-macOS-${{ matrix.artifact }}
+          path: dist/PackPilot_77.29_macOS_${{ matrix.arch }}.dmg
           if-no-files-found: error
